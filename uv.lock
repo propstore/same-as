@@ -295,7 +295,7 @@ wheels = [
 [[package]]
 name = "provenance-record"
 version = "0.1.0"
-source = { git = "https://github.com/propstore/provenance-record?rev=017ae85c55ad13c496b824f6e10c995c51b0a9c3#017ae85c55ad13c496b824f6e10c995c51b0a9c3" }
+source = { git = "https://github.com/propstore/provenance-record?rev=94aa3d48864bdf0461155ef809ea9555d6c4df7d#94aa3d48864bdf0461155ef809ea9555d6c4df7d" }
 dependencies = [
     { name = "dulwich" },
     { name = "msgspec" },
@@ -427,7 +427,7 @@ dev = [
 requires-dist = [
     { name = "doxa", git = "https://github.com/propstore/doxa.git?rev=ef12c894a6760d9dd86ebcd2c45da679c8928059" },
     { name = "msgspec", specifier = ">=0.19.0" },
-    { name = "provenance-record", git = "https://github.com/propstore/provenance-record?rev=017ae85c55ad13c496b824f6e10c995c51b0a9c3" },
+    { name = "provenance-record", git = "https://github.com/propstore/provenance-record?rev=94aa3d48864bdf0461155ef809ea9555d6c4df7d" },
     { name = "quire", git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" },
 ]
 
