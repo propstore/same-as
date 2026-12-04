@@ -1,0 +1,86 @@
+[project]
+name = "same-as"
+version = "0.1.0"
+description = "Graded, defeasible identity assertions between records (owl:sameAs as a claim, never a truth), with rules, field comparisons, provenance and withdrawals."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Christopher Toth", email = "q.alpha@gmail.com" },
+]
+keywords = [
+    "identity",
+    "sameas",
+    "owl",
+    "entity-resolution",
+    "record-linkage",
+    "defeasible",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "doxa",
+    "msgspec>=0.19.0",
+    "provenance-record",
+    "quire",
+]
+
+[project.urls]
+Homepage = "https://github.com/propstore/same-as"
+Repository = "https://github.com/propstore/same-as"
+Issues = "https://github.com/propstore/same-as/issues"
+
+[tool.uv.sources]
+doxa = { git = "https://github.com/propstore/doxa.git", rev = "ef12c894a6760d9dd86ebcd2c45da679c8928059" }
+provenance-record = { git = "https://github.com/propstore/provenance-record", rev = "017ae85c55ad13c496b824f6e10c995c51b0a9c3" }
+quire = { git = "https://github.com/propstore/quire", rev = "862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/same_as"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/src/same_as",
+    "/tests",
+]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "property: property-based tests (Hypothesis)",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.0",
+    "pyright>=1.1.390",
+    "pytest>=8.0",
+]
