@@ -77,12 +77,59 @@ msgspec structs, so they also encode and decode with msgspec directly.
   Nothing is deleted, so an assertion a rule makes again stays withdrawn.
 - `pair_id(a, b)` and `SameAs.pair_id` name the unordered pair, whatever the rule.
 - `SameAs.other(end)` gives the far end of an assertion.
+- `pair_opinion(assertions, withdrawals, policy, at=...)`, `claim_opinion(assertion, policy)`
+  and `band(opinion)` weigh assertions into an identity opinion (see Fusion).
 - `SameAs.opinion()` rebuilds the calibrated strength as a
   [doxa](https://github.com/propstore/doxa) `Opinion`, or `None` unless all four
   components are present. A partial opinion is no opinion.
 
 Assertions are followed one step only: a chain of two judgements is weaker than
 either, and this package does not close over chains.
+
+## Fusion
+
+`pair_opinion` weighs every assertion about one pair into one Jøsang opinion that
+the two records name one thing, and `band` says what it amounts to: `same`,
+`probably`, `disputed`, `different` or `unknown`. The holder's `Policy` gives each
+rule its evidence (`weight` for, `against` for each compared field that differs),
+its trust in each source an assertion's `evidence_source` names, the groups of
+sources that copy each other, and its own source name.
+
+```python
+from same_as import Band, Policy, RuleWeight, band, pair_opinion, same_as, withdraw
+
+policy = Policy(
+    rules={"stated-key": RuleWeight(10, 2)},
+    trust={"openlibrary": (17, 1), "bard": (63.33, 1.33)},
+)
+one = same_as("bard:DB44126", "isbn:9780441013593", rule="stated-key",
+              evidence_source="openlibrary", asserted_at="2026-12-01T00:00:00+00:00")
+two = same_as("bard:DB44126", "isbn:9780441013593", rule="stated-key",
+              evidence_source="bard", asserted_at="2026-12-05T00:00:00+00:00")
+
+assert band(pair_opinion([one], [], policy)) is Band.PROBABLY      # E 0.854
+assert band(pair_opinion([one, two], [], policy)) is Band.SAME     # E 0.931
+# Only what was asserted by then counts.
+assert band(pair_opinion([one, two], [], policy, at="2026-12-02T00:00:00+00:00")) is Band.PROBABLY
+
+no = withdraw("bard:DB44126", "isbn:9780441013593", withdrawn_by="a reviewer",
+              withdrawn_at="2026-12-06T00:00:00+00:00", reason="the sequel")
+assert band(pair_opinion([one, two], [no], policy)) is Band.DIFFERENT
+```
+
+- Each source's evidence becomes an opinion discounted by the holder's trust in
+  that source; the holder's own assertions are not discounted, and a source with
+  no trust set is refused, never given a made-up trust.
+- Sources in one group are fused together first, so copied evidence counts once;
+  independent sources and groups are then combined by consensus, so two agreeing
+  sources are stronger than either.
+- A withdrawal makes the pair dogmatically different. With `at`, only assertions
+  and withdrawals made by then count.
+- A source's assertions count once each by id; of two by the same rule that
+  differ, the later `asserted_at` stands.
+
+The arithmetic is that of Mongoose's `$same_as`, whose pair and assertion ids are
+this package's.
 
 ## Development
 
