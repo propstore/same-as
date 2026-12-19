@@ -1,5 +1,13 @@
 # Opinion fusion in same-as
 
+Plan: "Make it so!" (Q, 2026-12-19, ordering the plan below)
+- [x] Tests first: `uv run --frozen pytest tests/test_fusion.py -q`. Done when it fails only because `same_as` has no fusion names yet. | Evidence: collection error "cannot import name 'Band' from 'same_as'", nothing else.
+- [ ] Implement `src/same_as/fusion.py` and its exports: `uv run --frozen pytest tests/test_fusion.py -q`. Done when every test passes.
+- [ ] Add a README Fusion example and make the README test run every block: `uv run --frozen pytest tests/test_readme.py -q`. Done when both README examples run.
+- [ ] Set version 0.2.0 and check the whole package: `uv run --frozen pyright`. Done when pyright reports 0 errors, the two test files pass and `git status` shows only intended files.
+- [ ] Push and open the PR (needs Q's order): `gh pr checks <n> --repo propstore/same-as --watch`. Done when CI is green.
+- [ ] econtop follow-up (needs the pushed commit): set `evidence_source` in `identity.link` and repin same-as, `uv run --frozen pytest tests/test_identity.py -q`. Done when it passes on its own econtop branch.
+
 ## Goal
 
 same-as gives one pair of records a fused, trust-weighted opinion that they name one thing, and a band for it, from every assertion and withdrawal about the pair. This ports Mongoose `$same_as` #11933 (`opinion`, `band`, `rule_opinion`) and `$claims:belief` #14891, read in `mongoose.db.2026-12-17T0118`.
