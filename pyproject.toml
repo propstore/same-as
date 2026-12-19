@@ -1,6 +1,6 @@
 [project]
 name = "same-as"
-version = "0.1.0"
+version = "0.2.0"
 description = "Graded, defeasible identity assertions between records (owl:sameAs as a claim, never a truth), with rules, field comparisons, provenance and withdrawals."
 readme = "README.md"
 requires-python = ">=3.11"

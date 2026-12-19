@@ -4,7 +4,7 @@ Plan: "Make it so!" (Q, 2026-12-19, ordering the plan below)
 - [x] Tests first: `uv run --frozen pytest tests/test_fusion.py -q`. Done when it fails only because `same_as` has no fusion names yet. | Evidence: collection error "cannot import name 'Band' from 'same_as'", nothing else.
 - [x] Implement `src/same_as/fusion.py` and its exports: `uv run --frozen pytest tests/test_fusion.py -q`. Done when every test passes. | Evidence: 25 passed, including E 0.854, 0.931 and 0.85 and d 0.23.
 - [x] Add a README Fusion example and make the README test run every block: `uv run --frozen pytest tests/test_readme.py -q`. Done when both README examples run. | Evidence: 3 passed (two blocks plus the count check).
-- [ ] Set version 0.2.0 and check the whole package: `uv run --frozen pyright`. Done when pyright reports 0 errors, the two test files pass and `git status` shows only intended files.
+- [x] Set version 0.2.0 and check the whole package: `uv run --frozen pyright`. Done when pyright reports 0 errors, the two test files pass and `git status` shows only intended files. | Evidence: pyright reports 0 errors; 28 passed in test_fusion.py and test_readme.py. `uv lock` wrote the user exclude-newer blocks, which were removed, so the lock diff is the version line only. `UV_NO_CONFIG=1 uv sync --locked` accepts it. `git status` shows pyproject.toml, uv.lock and tests/test_fusion.py.
 - [ ] Push and open the PR (needs Q's order): `gh pr checks <n> --repo propstore/same-as --watch`. Done when CI is green.
 - [ ] econtop follow-up (needs the pushed commit): set `evidence_source` in `identity.link` and repin same-as, `uv run --frozen pytest tests/test_identity.py -q`. Done when it passes on its own econtop branch.
 
@@ -16,7 +16,7 @@ Q decided on 2026-12-19 that this belongs in same-as. econtop's entity system fo
 
 ## State
 
-- Plan written. No code.
+- Steps 1 to 4 are done and committed on `opinion-fusion`. Step 5 waits on Q's order to push; step 6 needs the pushed commit.
 - Base: origin/master `dcdbc4b`, which is the commit econtop pins (`same-as @ ...dcdbc4bb...`). Local `master` is behind it.
 - Consumers: only econtop (`identity.py`, `who.py`, `abroad.py`, `ownership.py`, `ownership_facts.py`). propstore no longer imports same_as.
 
@@ -112,4 +112,7 @@ New module `src/same_as/fusion.py`, exported from `same_as`:
 
 ## Next step
 
-Q's "make it so" starts step 1.
+On Q's order to push:
+- push `opinion-fusion` and open the PR against propstore/same-as master;
+- watch CI;
+- then the econtop follow-up.

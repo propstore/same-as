@@ -180,9 +180,15 @@ def test_band_thresholds(op: Opinion, expected: Band) -> None:
 
 
 SOURCES = ("openlibrary", "bard", "wikidata", "bookwyrm", "search", "econtop")
+
+
+def generated(rule: str, source: str, verdict: FieldVerdict) -> SameAs:
+    return claim(BARD, ISBN, rule, source, year=verdict)
+
+
 claims = st.lists(
     st.builds(
-        lambda rule, source, verdict: claim(BARD, ISBN, rule, source, year=verdict),
+        generated,
         st.sampled_from(("stated-key", "shared-id", "author-title")),
         st.sampled_from(SOURCES),
         st.sampled_from(tuple(FieldVerdict)),
