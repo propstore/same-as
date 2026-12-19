@@ -241,16 +241,25 @@ def in_force(assertions: Iterable[SameAs], withdrawals: Iterable[SameAsWithdrawa
     return [item for item in assertions if item.pair_id not in withdrawn]
 
 
+# fusion reads the classes above, so it is imported after them.
+from same_as.fusion import Band, Policy, RuleWeight, band, claim_opinion, pair_opinion  # noqa: E402
+
 __all__ = [
+    "Band",
     "Compared",
     "FieldVerdict",
+    "Policy",
+    "RuleWeight",
     "SameAs",
     "SameAsRelation",
     "SameAsWithdrawal",
     "assertion_id",
+    "band",
+    "claim_opinion",
     "in_force",
     "ordered",
     "pair_id",
+    "pair_opinion",
     "same_as",
     "withdraw",
 ]
