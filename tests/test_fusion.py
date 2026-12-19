@@ -121,6 +121,20 @@ def test_at_counts_only_what_was_known_then() -> None:
     assert band(pair_opinion([early], [], POLICY, at="2026-11-30T00:00:00+00:00")) is Band.UNKNOWN
 
 
+def test_a_rule_run_again_later_replaces_its_earlier_assertion() -> None:
+    first = claim(WORK, "ol:OL2W", "author-title", "search", at="2026-12-01T00:00:00+00:00", year=FieldVerdict.AGREE)
+    again = claim(WORK, "ol:OL2W", "author-title", "search", at="2026-12-03T00:00:00+00:00", year=FieldVerdict.DIFFER)
+    assert pair_opinion([first, again], [], POLICY) == pair_opinion([again], [], POLICY)
+    assert pair_opinion([again, first], [], POLICY) == pair_opinion([again], [], POLICY)
+
+
+def test_two_different_assertions_at_one_time_cannot_be_ordered() -> None:
+    one = claim(WORK, "ol:OL2W", "author-title", "search", year=FieldVerdict.AGREE)
+    other = claim(WORK, "ol:OL2W", "author-title", "search", year=FieldVerdict.DIFFER)
+    with pytest.raises(ValueError, match="cannot be ordered"):
+        pair_opinion([one, other], [], POLICY)
+
+
 def test_at_needs_every_assertion_dated() -> None:
     undated = same_as(BARD, ISBN, rule="stated-key", evidence_source="openlibrary")
     with pytest.raises(ValueError, match="asserted_at"):
@@ -154,7 +168,8 @@ def test_a_source_belongs_to_one_group() -> None:
     [
         (Opinion.vacuous(0.5), Band.UNKNOWN),
         (Opinion(0.95, 0.0, 0.05, 0.5), Band.SAME),
-        (Opinion(0.8, 0.0, 0.2, 0.5), Band.PROBABLY),
+        (Opinion(0.8, 0.0, 0.2, 0.5), Band.SAME),
+        (Opinion(0.75, 0.0, 0.25, 0.5), Band.PROBABLY),
         (Opinion(0.7, 0.2, 0.1, 0.5), Band.DISPUTED),
         (Opinion(0.4, 0.1, 0.5, 0.5), Band.DISPUTED),
         (Opinion(0.1, 0.8, 0.1, 0.5), Band.DIFFERENT),
@@ -173,6 +188,7 @@ claims = st.lists(
         st.sampled_from(tuple(FieldVerdict)),
     ),
     max_size=8,
+    unique_by=lambda made: (made.evidence_source, made.rule),  # one assertion per source and rule: repeats are tested above
 )
 
 

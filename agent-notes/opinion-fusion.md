@@ -2,7 +2,7 @@
 
 Plan: "Make it so!" (Q, 2026-12-19, ordering the plan below)
 - [x] Tests first: `uv run --frozen pytest tests/test_fusion.py -q`. Done when it fails only because `same_as` has no fusion names yet. | Evidence: collection error "cannot import name 'Band' from 'same_as'", nothing else.
-- [ ] Implement `src/same_as/fusion.py` and its exports: `uv run --frozen pytest tests/test_fusion.py -q`. Done when every test passes.
+- [x] Implement `src/same_as/fusion.py` and its exports: `uv run --frozen pytest tests/test_fusion.py -q`. Done when every test passes. | Evidence: 25 passed, including E 0.854, 0.931 and 0.85 and d 0.23.
 - [ ] Add a README Fusion example and make the README test run every block: `uv run --frozen pytest tests/test_readme.py -q`. Done when both README examples run.
 - [ ] Set version 0.2.0 and check the whole package: `uv run --frozen pyright`. Done when pyright reports 0 errors, the two test files pass and `git status` shows only intended files.
 - [ ] Push and open the PR (needs Q's order): `gh pr checks <n> --repo propstore/same-as --watch`. Done when CI is green.
@@ -81,6 +81,11 @@ New module `src/same_as/fusion.py`, exported from `same_as`:
   - `place_opinion` and `place_kind`. They are Mongoose's place-matching rule, not fusion.
   - Trust stored as claims (`_source`). The holder passes trust as data.
 - `sameas_id` stays pair + rule, for parity with Mongoose ids. Two sources' assertions by the same rule share an id. Fusion keys them by (evidence_source, sameas_id), as Mongoose keys by source and producer token. A charter store keyed by `sameas_id` can hold one of them; no Python producer stores several sources' assertions today.
+
+- One source can assert the same pair by the same rule twice, with different field verdicts: the same `sameas_id`, different content. Found by the order property test, which failed when the last one read won.
+  - Now the later `asserted_at` stands. A rule run again on records retrieved later judges anew.
+  - Two different ones that time cannot order raise ValueError.
+  - Mongoose counts the for row once and keeps the first against row by producer token, so it may differ on such pairs.
 
 ## Steps
 
